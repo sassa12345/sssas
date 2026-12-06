@@ -1,0 +1,24 @@
+# ① ワークフローの名前（Actionsタブに表示される名前）
+name: Build Android APK
+
+# ② 実行するタイミング（トリガー）
+on:
+  push:
+    branches: [ main ] # mainブランチにコードが追加された時
+  workflow_dispatch:   # GitHubの画面から「Run workflow」ボタンを押した時
+
+# ③ 実行する作業のまとまり（ジョブ）
+jobs:
+  build:
+    # どのOS（仮想マシン）を使うか（AndroidビルドはUbuntuが標準で高速）
+    runs-on: ubuntu-latest
+
+    # ④ 具体的な手順（上から順番に1つずつ実行される）
+    steps:
+      # 既製の便利な部品（Action）を呼び出す時は「uses」を使う
+      - name: コードのチェックアウト
+        uses: actions/checkout@v4
+
+      # Linuxのコマンドを直接打ち込む時は「run」を使う
+      - name: デバッグ用APKのビルド
+        run: ./gradlew assembleDebug
